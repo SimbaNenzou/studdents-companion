@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Students Companion — The Offline AI Tutor for Zimbabwean Students</title>
+  <meta name="description" content="A free, offline AI tutor for Zimbabwean O-Level (ZIMSEC) students. Works with no internet. Grades answers, explains them, adapts to each learner. Runs on any Android phone." />
+
+  <!-- Social preview (X, LinkedIn, WhatsApp) -->
+  <meta property="og:title" content="Students Companion — The Offline AI Tutor for Zimbabwean Students" />
+  <meta property="og:description" content="Free. Offline. ZIMSEC-aligned. Grades answers locally, explains them, adapts to every learner. Runs on any Android phone." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://yourusername.github.io/students-companion/og-image.png" />
+  <meta property="og:url" content="https://yourusername.github.io/students-companion/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Students Companion — The Offline AI Tutor for Zimbabwean Students" />
+  <meta name="twitter:description" content="Free. Offline. ZIMSEC-aligned. Runs on any Android phone." />
+  <meta name="twitter:image" content="https://yourusername.github.io/students-companion/og-image.png" />
+
+  <link rel="icon" type="image/png" href="logo.png" />
+
+  <style>
+    :root {
+      --bg: #070b16;
+      --bg-2: #0d1424;
+      --card: #111a2e;
+      --border: #1e2a44;
+      --text: #e6ecf5;
+      --muted: #8fa3bf;
+      --accent: #22d3ee;
+      --accent-2: #38bdf8;
+      --accent-dark: #0891b2;
+      --success: #34d399;
+      --radius: 14px;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { color: var(--accent-2); }
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+    /* ---------- Header ---------- */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(7, 11, 22, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 700; font-size: 17px; color: var(--text);
+    }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      display: grid; place-items: center;
+      font-size: 16px;
+    }
+    .nav-links { display: flex; gap: 26px; font-size: 14.5px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      padding: 90px 0 70px;
+      text-align: center;
+      background:
+        radial-gradient(ellipse 70% 50% at 50% 0%, rgba(34, 211, 238, 0.14), transparent 70%),
+        var(--bg);
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(34, 211, 238, 0.08);
+      border: 1px solid rgba(34, 211, 238, 0.25);
+      padding: 6px 14px; border-radius: 999px;
+      margin-bottom: 26px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: clamp(34px, 5.5vw, 58px);
+      line-height: 1.08;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 22px;
+    }
+    h1 .grad {
+      background: linear-gradient(120deg, var(--accent), #a5f3fc);
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      font-size: clamp(17px, 2.2vw, 20px);
+      color: var(--muted);
+      max-width: 680px; margin: 0 auto 38px;
+    }
+    .cta-row {
+      display: flex; gap: 14px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 34px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 14px 26px; border-radius: 12px;
+      font-size: 15.5px; font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer; transition: all 0.18s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #04121a;
+      box-shadow: 0 8px 26px -8px rgba(34, 211, 238, 0.55);
+    }
+    .btn-primary:hover { transform: translateY(-1px); color: #04121a; }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+    .trust-row {
+      display: flex; gap: 22px; justify-content: center; flex-wrap: wrap;
+      font-size: 13.5px; color: var(--muted);
+    }
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .trust-row .dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--success);
+    }
+
+    /* ---------- Section scaffolding ---------- */
+    section { padding: 74px 0; }
+    .section-head { text-align: center; margin-bottom: 46px; }
+    .section-head h2 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 800; letter-spacing: -0.015em;
+      margin-bottom: 12px;
+    }
+    .section-head p {
+      color: var(--muted); font-size: 17px; max-width: 640px; margin: 0 auto;
+    }
+
+    /* ---------- Demo video ---------- */
+    .demo-wrap {
+      max-width: 900px; margin: 0 auto;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.7);
+    }
+    .demo-wrap video, .demo-wrap img {
+      display: block; width: 100%; height: auto;
+    }
+    .demo-placeholder {
+      aspect-ratio: 16 / 9;
+      display: grid; place-items: center;
+      background:
+        repeating-linear-gradient(45deg, var(--card), var(--card) 12px, var(--bg-2) 12px, var(--bg-2) 24px);
+      color: var(--muted); font-size: 14px; text-align: center; padding: 30px;
+    }
+    .demo-caption {
+      text-align: center; font-size: 13.5px; color: var(--muted); margin-top: 16px;
+    }
+
+    /* ---------- How it works ---------- */
+    .steps {
+      display: grid; gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 820px) { .steps { grid-template-columns: 1fr; } }
+    .step {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 24px;
+      position: relative;
+    }
+    .step-num {
+      display: inline-grid; place-items: center;
+      width: 34px; height: 34px; border-radius: 9px;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--accent); font-weight: 700; font-size: 15px;
+      margin-bottom: 16px;
+    }
+    .step h3 { font-size: 18px; margin-bottom: 8px; }
+    .step p { color: var(--muted); font-size: 15px; }
+
+    /* ---------- Features grid ---------- */
+    .features {
+      display: grid; gap: 18px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    @media (max-width: 820px) { .features { grid-template-columns: 1fr; } }
+    .feature {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .feature:hover { border-color: rgba(34, 211, 238, 0.4); transform: translateY(-2px); }
+    .feature-icon {
+      font-size: 24px; margin-bottom: 14px; display: block;
+    }
+    .feature h3 { font-size: 16.5px; margin-bottom: 6px; }
+    .feature p { color: var(--muted); font-size: 14.5px; }
+
+    /* ---------- For teachers ---------- */
+    .teachers {
+      background: var(--bg-2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .teachers-grid {
+      display: grid; gap: 40px;
+      grid-template-columns: 1fr 1fr; align-items: center;
+    }
+    @media (max-width: 820px) { .teachers-grid { grid-template-columns: 1fr; } }
+    .teachers h2 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800; margin-bottom: 16px;
+    }
+    .teachers p { color: var(--muted); margin-bottom: 14px; font-size: 16px; }
+    .check-list { list-style: none; margin-top: 22px; }
+    .check-list li {
+      display: flex; gap: 12px; align-items: flex-start;
+      margin-bottom: 12px; font-size: 15px;
+    }
+    .check-list li::before {
+      content: "✓";
+      color: var(--success); font-weight: 700;
+      flex-shrink: 0;
+    }
+    .dash-mock {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 22px;
+      box-shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.8);
+    }
+    .dash-title { font-size: 13px; color: var(--muted); margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.06em; }
+    .dash-row {
+      display: flex; justify-content: space-between;
+      padding: 11px 0; border-bottom: 1px solid var(--border);
+      font-size: 14.5px;
+    }
+    .dash-row:last-child { border-bottom: none; }
+    .dash-row .flag { color: #f59e0b; font-size: 13px; }
+    .dash-row .ok { color: var(--success); font-size: 13px; }
+
+    /* ---------- Download ---------- */
+    .download-box {
+      max-width: 720px; margin: 0 auto;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 42px 36px; text-align: center;
+    }
+    .download-box h2 { font-size: 28px; font-weight: 800; margin-bottom: 12px; }
+    .download-box p { color: var(--muted); margin-bottom: 30px; }
+    .dl-options {
+      display: grid; gap: 14px; grid-template-columns: 1fr 1fr;
+      margin-bottom: 22px;
+    }
+    @media (max-width: 620px) { .dl-options { grid-template-columns: 1fr; } }
+    .dl-card {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; background: var(--bg-2);
+      transition: border-color 0.18s ease;
+    }
+    .dl-card:hover { border-color: var(--accent); }
+    .dl-card .os { font-size: 12.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .dl-card .name { font-size: 17px; font-weight: 700; margin-bottom: 14px; }
+    .dl-card .meta { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+    .download-box .note { font-size: 13px; color: var(--muted); margin-top: 18px; }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0 50px;
+      color: var(--muted); font-size: 14px;
+    }
+    .footer-grid {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 20px;
+    }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); }
+    .footer-links a:hover { color: var(--accent); }
+    .footer-credit { margin-top: 26px; text-align: center; font-size: 13px; color: #64748b; }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">
+        <span class="brand-mark">📚</span>
+        <span>Students Companion</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="#features">Features</a>
+        <a href="#teachers">For teachers</a>
+        <a href="#download">Download</a>
+        <a href="https://github.com/yourusername/students-companion" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <span class="eyebrow">Free · Offline · ZIMSEC-aligned</span>
+      <h1>The offline AI tutor<br>for <span class="grad">Zimbabwean students</span>.</h1>
+      <p class="lead">
+        Students Companion runs on any Android phone with <strong>no internet connection</strong>.
+        It serves ZIMSEC-aligned questions, grades them locally, explains every answer,
+        and adapts to each learner — all on the device, all free.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/yourusername/students-companion/releases/latest" target="_blank" rel="noopener">
+          ⬇ Download for Android
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/yourusername/students-companion" target="_blank" rel="noopener">
+          View source on GitHub
+        </a>
+      </div>
+      <div class="trust-row">
+        <span><span class="dot"></span> Works with no internet</span>
+        <span><span class="dot"></span> Free, forever</span>
+        <span><span class="dot"></span> No account required</span>
+        <span><span class="dot"></span> Six O-Level subjects</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section>
+    <div class="wrap">
+      <div class="demo-wrap">
+        <!--
+          REPLACE BELOW: drop a screen recording (demo.mp4) or a GIF (demo.gif)
+          next to this file and uncomment the matching tag, then delete the
+          placeholder div. Keep it under ~15 seconds, start with a real question,
+          show the answer, show the explanation.
+        -->
+        <!-- <video src="demo.mp4" autoplay loop muted playsinline></video> -->
+        <!-- <img src="demo.gif" alt="Students Companion demo" /> -->
+        <div class="demo-placeholder">
+          60-second demo video goes here.<br>
+          Record on your phone → save as <code>demo.mp4</code> → uncomment the &lt;video&gt; tag above.
+        </div>
+      </div>
+      <p class="demo-caption">A real question from the Geography bank, answered and explained on an entry-level Android phone — no internet.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How it works</h2>
+        <p>Most of the work happens on the device, in code, in under 50 milliseconds — before the language model is ever consulted.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Questions from the syllabus</h3>
+          <p>Every question is ZIMSEC-aligned, difficulty-tagged, and ships with a hint, an explanation, and the topic's learning objective. Options are shuffled on every serve so the correct answer letter is never predictable.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Graded locally, instantly</h3>
+          <p>Multiple-choice answers are checked in code. Arithmetic is solved by an exact evaluator. Facts come from a bundled encyclopedia. The model is never trusted with a task that can be answered correctly without it.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Open questions go to the tutor</h3>
+          <p>Only genuinely open-ended questions reach the local language model (Qwen2.5-0.5B, running on the phone). Answers are grounded in the current topic's syllabus notes, and the model's own instructions are stripped before anything is shown to the student.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" style="background: var(--bg-2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Built for the reality of a Zimbabwean classroom</h2>
+        <p>No cloud. No data bundle. No accounts. No ads. Just practice that adapts and feedback that explains itself.</p>
+      </div>
+      <div class="features">
+        <div class="feature">
+          <span class="feature-icon">📶</span>
+          <h3>100% offline</h3>
+          <p>After installation, the app never touches the internet. Works in a classroom with no connectivity, on battery, on a phone from 2018.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🎯</span>
+          <h3>Adapts to each learner</h3>
+          <p>A per-topic difficulty engine selects the right challenge. Questions the student reliably gets wrong or always gets right are automatically retired.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🧩</span>
+          <h3>Step-by-step scaffolding</h3>
+          <p>Hard questions are broken into guided sub-steps derived from the question's own explanation. The student learns the method, not just the answer.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔁</span>
+          <h3>Spaced repetition</h3>
+          <p>Topics that are due for review appear as a reminder. Review sessions prioritise the questions the student previously missed.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🧠</span>
+          <h3>Ask the tutor anything</h3>
+          <p>A built-in tutor answers open-ended questions in natural language, grounded in the current topic's syllabus notes.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🎮</span>
+          <h3>Gamified practice</h3>
+          <p>XP, levels, streaks, badges and daily missions build a daily habit — without being punitive about a missed day.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔊</span>
+          <h3>Accessibility built in</h3>
+          <p>Text-to-speech, on-screen captions and an Easy Reading mode with larger text. For low vision, dyslexia, or English as a second language.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">📊</span>
+          <h3>Real progress, not just a score</h3>
+          <p>Topic mastery, Bayesian Knowledge Tracing, per-subject accuracy, and a per-question attempt history — all stored locally.</p>
+        </div>
+        <div class="feature">
+          <span class="feature-icon">🔒</span>
+          <h3>Privacy by design</h3>
+          <p>No cloud account, no analytics SDK, no advertising. Data lives on the student's own device and is only shared over the teacher's local Wi-Fi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOR TEACHERS -->
+  <section id="teachers" class="teachers">
+    <div class="wrap">
+      <div class="teachers-grid">
+        <div>
+          <h2>The data teachers have never had</h2>
+          <p>
+            A teacher account on the same device — or reachable over the school's local Wi-Fi —
+            receives every student's marks, flags at-risk learners, shows a class-wide topic
+            heatmap, and exports CSV and printable HTML report cards.
+          </p>
+          <p>
+            Sync is over the local network only. <strong>No data leaves the school.</strong>
+          </p>
+          <ul class="check-list">
+            <li>At-risk flags: accuracy &lt; 50% over 10+ questions; review overdue; inactive 7+ days; weak BKT topics</li>
+            <li>Class-wide topic heatmap, average mastery per topic</li>
+            <li>CSV report + printable HTML report card</li>
+            <li>LAN discovery, 6-digit pairing code, or manual IP:port</li>
+            <li>Last-writer-wins merge with a timestamp guard — a stale snapshot can never roll marks backward</li>
+            <li>Teacher accounts use salted SHA-256 password hashing</li>
+          </ul>
+        </div>
+        <div class="dash-mock" aria-label="Teacher dashboard preview">
+          <div class="dash-title">Class · Form 2 Mathematics</div>
+          <div class="dash-row"><span>T. Chikafu</span><span class="ok">82% · on track</span></div>
+          <div class="dash-row"><span>R. Moyo</span><span class="flag">48% · at risk</span></div>
+          <div class="dash-row"><span>N. Sibanda</span><span class="ok">76% · on track</span></div>
+          <div class="dash-row"><span>K. Dube</span><span class="flag">review overdue</span></div>
+          <div class="dash-row"><span>P. Ncube</span><span class="ok">91% · strong</span></div>
+          <div class="dash-row"><span>L. Banda</span><span class="flag">weak: Quadratics</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOAD -->
+  <section id="download">
+    <div class="wrap">
+      <div class="download-box">
+        <h2>Download Students Companion</h2>
+        <p>Free. No account. No ads. Works with no internet after installation.</p>
+        <div class="dl-options">
+          <div class="dl-card">
+            <div class="os">Android</div>
+            <div class="name">Students Companion APK</div>
+            <a class="btn btn-primary" href="https://github.com/yourusername/students-companion/releases/latest" target="_blank" rel="noopener" style="width:100%;justify-content:center;">Download APK</a>
+            <div class="meta">~500 MB · Android 8+ · 2 GB RAM</div>
+          </div>
+          <div class="dl-card">
+            <div class="os">Windows</div>
+            <div class="name">Desktop build</div>
+            <a class="btn btn-ghost" href="https://github.com/yourusername/students-companion/releases" target="_blank" rel="noopener" style="width:100%;justify-content:center;">View releases</a>
+            <div class="meta">Windows 10+ · 4 GB RAM recommended</div>
+          </div>
+        </div>
+        <p class="note">
+          Android users: enable "Install from unknown sources" when prompted — the APK is not on the Play Store yet.
+          Windows users: download the build from GitHub Releases.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand">
+            <span class="brand-mark">📚</span>
+            <span>Students Companion</span>
+          </div>
+          <div style="margin-top:10px;font-size:13px;">Built in Zimbabwe by Drew76 Productions.</div>
+        </div>
+        <div class="footer-links">
+          <a href="#how">How it works</a>
+          <a href="#features">Features</a>
+          <a href="#teachers">For teachers</a>
+          <a href="#download">Download</a>
+          <a href="https://github.com/yourusername/students-companion" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:nenzousimba@gmail.com">Contact</a>
+        </div>
+      </div>
+      <div class="footer-credit">
+        © 2025 Drew76 Productions · Simbarashe Nenzou · nenzousimba@gmail.com · 0773625668
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
