@@ -8,7 +8,8 @@ Studdents Companion runs a compact on-device language model (`Qwen2.5-0.5B-Instr
 
 Designed for Zimbabwean schools where personal mobile phones are restricted during school hours, Studdents Companion deploys through existing computer laboratories, school-owned tablets, shared learning stations, and teacher laptops. Home use on a personal device is optional and never a condition of school participation.
 
-> **Live site & demo:** https://simbanenzou.github.io/studdents-companion/  
+> **Live site & demo:** https://studdentscompanion.web.app/  
+> **GitHub:** https://github.com/SimbaNenzou/studdents-companion  
 > **Download APK (latest release):** https://github.com/SimbaNenzou/studdents-companion/releases/latest  
 > **White paper & pilot enquiries:** nenzousimba@gmail.com
 
@@ -28,7 +29,7 @@ The live site includes a short screen-recorded demo (`demo.mp4`) showing:
 
 - **Six O-Level subjects:** Mathematics (4004), English (4005), Geography (4022), History (4044), Social Sciences, Science (including Combined Science 4003 content mapping where applicable).
 - **Grades answers locally in code:** multiple-choice answers are checked against verified answer mappings, accounting for shuffled option order. The language model never marks MCQs.
-- **Deterministic intelligence routing:** exact arithmetic (`Expression` evaluator), bundled JSON encyclopedia lookups, syllabus grounding, and question-bank hints are resolved locally in **under 50 ms** without invoking the model.
+- **Deterministic intelligence routing:** exact arithmetic (local expression evaluator), bundled JSON encyclopedia lookups, syllabus grounding, and question-bank hints are resolved locally in **under 50 ms** without invoking the model.
 - **Selective local AI tutoring:** open-ended natural-language explanations use `Qwen2.5-0.5B-Instruct` via `llama.cpp`, grounded in current topic syllabus notes (RAG), with system instructions stripped before display.
 - **Adaptive learning:** per-topic difficulty adjustment, Bayesian Knowledge Tracing (BKT), SM-2-lite spaced repetition, and automatic retirement of repeatedly mastered or persistently missed questions.
 - **Step-by-step scaffolding:** guided sub-steps derived from the question's own explanation and hint.
